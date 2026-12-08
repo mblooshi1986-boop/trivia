@@ -3,11 +3,12 @@
 A browser trivia game built with [Next.js](https://nextjs.org) (App Router) and React.
 
 ## Features
-- 10 random questions per game from a bank of 20
-- Answers are shuffled every time
-- 15-second timer per question
-- Shows the right answer after each guess
-- Saves your best score in the browser (localStorage)
+- One page, 5 questions from **Entertainment: Film** (local dummy data)
+- 4 answer buttons per question
+- After each click: the right answer turns green, a wrong pick turns red,
+  and a banner says if you were right or wrong
+- Score is always visible at the top
+- At the end: your final score and a **Play again** button
 
 ## Getting started
 
@@ -24,6 +25,9 @@ For a production build: `npm run build` then `npm start`.
 - `app/layout.js`: root layout and page metadata
 - `app/page.js`: home page, renders the quiz
 - `app/globals.css`: styling
-- `components/Quiz.js`: game state (screens, score, best score)
-- `components/StartScreen.js`, `QuestionCard.js`, `ResultScreen.js`: the three screens
-- `data/questions.js`: the question bank (add your own questions here)
+- `components/Quiz.js`: game state (current question, selected answer, score)
+- `components/ScoreBoard.js`: the always-visible score
+- `components/QuestionCard.js`: one question, its answers and the right/wrong feedback
+- `components/AnswerButton.js`: a single answer button (idle / correct / wrong / neutral)
+- `components/ResultScreen.js`: final score and Play again
+- `data/questions.js`: the 5 local questions (edit or add your own here)

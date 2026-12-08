@@ -1,8 +1,8 @@
 import "./globals.css";
 
 export const metadata = {
-  title: "Trivia Quiz",
-  description: "10 questions. 15 seconds each. How much do you know?",
+  title: "Film Trivia",
+  description: "5 questions from Entertainment: Film. How much do you know?",
 };
 
 export default function RootLayout({ children }) {

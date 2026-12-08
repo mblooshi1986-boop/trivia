@@ -1,87 +1,59 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { QUESTIONS } from "@/data/questions";
-import StartScreen from "./StartScreen";
+import ScoreBoard from "./ScoreBoard";
 import QuestionCard from "./QuestionCard";
 import ResultScreen from "./ResultScreen";
 
-export const QUESTIONS_PER_GAME = 10;
-const BEST_KEY = "trivia-best-score";
-
-export function shuffle(list) {
-  const copy = [...list];
-  for (let i = copy.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [copy[i], copy[j]] = [copy[j], copy[i]];
-  }
-  return copy;
-}
-
-// Pick random questions and shuffle each one's answers,
-// keeping track of which shuffled answer is correct.
-function buildGame() {
-  return shuffle(QUESTIONS)
-    .slice(0, QUESTIONS_PER_GAME)
-    .map((q) => ({
-      ...q,
-      options: shuffle(q.answers.map((text, i) => ({ text, isCorrect: i === q.correct }))),
-    }));
-}
-
-export default function Quiz() {
-  const [screen, setScreen] = useState("start"); // "start" | "quiz" | "result"
-  const [questions, setQuestions] = useState([]);
+export default function Quiz({ questions = QUESTIONS }) {
   const [current, setCurrent] = useState(0);
+  const [selected, setSelected] = useState(null); // answer index clicked for the current question
   const [score, setScore] = useState(0);
-  const [best, setBest] = useState(null);
+  const [finished, setFinished] = useState(false);
 
-  // localStorage only exists in the browser, so read it after mount.
-  useEffect(() => {
-    const saved = localStorage.getItem(BEST_KEY);
-    if (saved !== null) setBest(Number(saved));
-  }, []);
-
-  function startGame() {
-    setQuestions(buildGame());
-    setCurrent(0);
-    setScore(0);
-    setScreen("quiz");
-  }
-
-  function handleAnswer(isCorrect) {
-    if (isCorrect) setScore((s) => s + 1);
+  function handleSelect(i) {
+    if (selected !== null) return; // only one try per question
+    setSelected(i);
+    if (i === questions[current].correct) setScore(score + 1);
   }
 
   function handleNext() {
     if (current + 1 < questions.length) {
       setCurrent(current + 1);
+      setSelected(null);
     } else {
-      if (best === null || score > best) {
-        localStorage.setItem(BEST_KEY, score);
-        setBest(score);
-      }
-      setScreen("result");
+      setFinished(true);
     }
   }
 
-  if (screen === "start") {
-    return <StartScreen best={best} total={QUESTIONS_PER_GAME} onStart={startGame} />;
-  }
-
-  if (screen === "result") {
-    return <ResultScreen score={score} total={questions.length} onRestart={startGame} />;
+  function restart() {
+    setCurrent(0);
+    setSelected(null);
+    setScore(0);
+    setFinished(false);
   }
 
   return (
-    <QuestionCard
-      key={current} // new key resets the card's state for each question
-      question={questions[current]}
-      index={current}
-      total={questions.length}
-      score={score}
-      onAnswer={handleAnswer}
-      onNext={handleNext}
-    />
+    <>
+      <header className="page-header">
+        <h1>🎬 Film Trivia</h1>
+        <ScoreBoard score={score} total={questions.length} />
+      </header>
+
+      {finished ? (
+        <ResultScreen score={score} total={questions.length} onRestart={restart} />
+      ) : (
+        <QuestionCard
+          question={questions[current]}
+          number={current + 1}
+          total={questions.length}
+          selected={selected}
+          onSelect={handleSelect}
+          onNext={handleNext}
+          isLast={current === questions.length - 1}
+        />
+      )}
+    </>
   );
 }
