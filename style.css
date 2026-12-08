@@ -1,0 +1,171 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background: linear-gradient(135deg, #312e81, #6d28d9);
+  color: #1f2937;
+}
+
+.card {
+  width: 100%;
+  max-width: 560px;
+  background: #fff;
+  border-radius: 16px;
+  padding: 32px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+}
+
+.screen {
+  display: none;
+  text-align: center;
+}
+
+.screen.active {
+  display: block;
+}
+
+h1 {
+  font-size: 2.2rem;
+  margin-bottom: 12px;
+  color: #4c1d95;
+}
+
+h2 {
+  font-size: 1.3rem;
+  margin: 8px 0 20px;
+  line-height: 1.4;
+}
+
+.subtitle {
+  color: #6b7280;
+  margin-bottom: 20px;
+}
+
+.best {
+  font-weight: 600;
+  color: #6d28d9;
+  margin-bottom: 20px;
+  min-height: 1.2em;
+}
+
+.btn {
+  border: none;
+  border-radius: 10px;
+  padding: 12px 28px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.1s, background 0.2s;
+}
+
+.btn:active {
+  transform: scale(0.97);
+}
+
+.btn.primary {
+  background: #6d28d9;
+  color: #fff;
+}
+
+.btn.primary:hover {
+  background: #5b21b6;
+}
+
+.hidden {
+  display: none;
+}
+
+.quiz-header {
+  display: flex;
+  justify-content: space-between;
+  font-weight: 600;
+  color: #4b5563;
+  margin-bottom: 8px;
+}
+
+.progress,
+.timer {
+  height: 8px;
+  background: #e5e7eb;
+  border-radius: 999px;
+  overflow: hidden;
+  margin-bottom: 8px;
+}
+
+#progress-bar {
+  height: 100%;
+  width: 0;
+  background: #6d28d9;
+  transition: width 0.3s;
+}
+
+.timer {
+  height: 4px;
+  margin-bottom: 20px;
+}
+
+#timer-bar {
+  height: 100%;
+  width: 100%;
+  background: #f59e0b;
+}
+
+.category {
+  text-transform: uppercase;
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  color: #8b5cf6;
+  font-weight: 700;
+}
+
+.answers {
+  display: grid;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.answer {
+  text-align: left;
+  padding: 14px 16px;
+  border: 2px solid #e5e7eb;
+  border-radius: 10px;
+  background: #f9fafb;
+  font-size: 1rem;
+  color: #1f2937;
+  cursor: pointer;
+  transition: border-color 0.2s, background 0.2s;
+}
+
+.answer:hover:not(:disabled) {
+  border-color: #8b5cf6;
+  background: #f5f3ff;
+}
+
+.answer:disabled {
+  cursor: default;
+}
+
+.answer.correct {
+  border-color: #16a34a;
+  background: #dcfce7;
+}
+
+.answer.wrong {
+  border-color: #dc2626;
+  background: #fee2e2;
+}
+
+.final-score {
+  font-size: 3rem;
+  font-weight: 800;
+  color: #6d28d9;
+  margin: 12px 0;
+}

@@ -1,0 +1,23 @@
+// Question bank. Each question has one correct answer (by index).
+const QUESTIONS = [
+  { category: "Geography", question: "What is the capital of Australia?", answers: ["Sydney", "Melbourne", "Canberra", "Perth"], correct: 2 },
+  { category: "Geography", question: "Which is the longest river in the world?", answers: ["Amazon", "Nile", "Yangtze", "Mississippi"], correct: 1 },
+  { category: "Geography", question: "How many emirates make up the United Arab Emirates?", answers: ["5", "6", "7", "9"], correct: 2 },
+  { category: "Science", question: "What is the chemical symbol for gold?", answers: ["Go", "Gd", "Au", "Ag"], correct: 2 },
+  { category: "Science", question: "Which planet is known as the Red Planet?", answers: ["Mars", "Venus", "Jupiter", "Mercury"], correct: 0 },
+  { category: "Science", question: "What gas do plants absorb from the air?", answers: ["Oxygen", "Nitrogen", "Carbon dioxide", "Hydrogen"], correct: 2 },
+  { category: "Science", question: "How many bones are in the adult human body?", answers: ["186", "206", "226", "246"], correct: 1 },
+  { category: "History", question: "In which year did World War II end?", answers: ["1943", "1944", "1945", "1946"], correct: 2 },
+  { category: "History", question: "Who was the first person to walk on the Moon?", answers: ["Buzz Aldrin", "Yuri Gagarin", "Neil Armstrong", "Michael Collins"], correct: 2 },
+  { category: "History", question: "Which ancient wonder stood in Egypt and still survives today?", answers: ["Colossus of Rhodes", "Great Pyramid of Giza", "Hanging Gardens", "Lighthouse of Alexandria"], correct: 1 },
+  { category: "Technology", question: "What does HTML stand for?", answers: ["HyperText Markup Language", "HighText Machine Language", "Hyperlink Text Mode Language", "Home Tool Markup Language"], correct: 0 },
+  { category: "Technology", question: "Which language runs natively in web browsers?", answers: ["Python", "Java", "C#", "JavaScript"], correct: 3 },
+  { category: "Technology", question: "What does CSS stand for?", answers: ["Computer Style Sheets", "Cascading Style Sheets", "Creative Style System", "Colorful Style Sheets"], correct: 1 },
+  { category: "Technology", question: "Linus Torvalds created Git. Which operating system kernel did he also create?", answers: ["Windows", "macOS", "Linux", "Android"], correct: 2 },
+  { category: "Sports", question: "How many players are on a soccer team on the field?", answers: ["9", "10", "11", "12"], correct: 2 },
+  { category: "Sports", question: "In which sport would you perform a slam dunk?", answers: ["Volleyball", "Basketball", "Tennis", "Handball"], correct: 1 },
+  { category: "General", question: "How many days are in a leap year?", answers: ["364", "365", "366", "367"], correct: 2 },
+  { category: "General", question: "What is the largest ocean on Earth?", answers: ["Atlantic", "Indian", "Arctic", "Pacific"], correct: 3 },
+  { category: "General", question: "Which is the tallest building in the world?", answers: ["Shanghai Tower", "Burj Khalifa", "Taipei 101", "One World Trade Center"], correct: 1 },
+  { category: "General", question: "How many continents are there?", answers: ["5", "6", "7", "8"], correct: 2 },
+];
