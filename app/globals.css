@@ -24,14 +24,8 @@ body {
 }
 
 .screen {
-  display: none;
   text-align: center;
 }
-
-.screen.active {
-  display: block;
-}
-
 h1 {
   font-size: 2.2rem;
   margin-bottom: 12px;
@@ -79,10 +73,6 @@ h2 {
   background: #5b21b6;
 }
 
-.hidden {
-  display: none;
-}
-
 .quiz-header {
   display: flex;
   justify-content: space-between;
@@ -100,7 +90,7 @@ h2 {
   margin-bottom: 8px;
 }
 
-#progress-bar {
+.progress-bar {
   height: 100%;
   width: 0;
   background: #6d28d9;
@@ -112,7 +102,7 @@ h2 {
   margin-bottom: 20px;
 }
 
-#timer-bar {
+.timer-bar {
   height: 100%;
   width: 100%;
   background: #f59e0b;
@@ -168,4 +158,10 @@ h2 {
   font-weight: 800;
   color: #6d28d9;
   margin: 12px 0;
+}
+
+.timeout {
+  color: #dc2626;
+  font-weight: 600;
+  margin-bottom: 12px;
 }

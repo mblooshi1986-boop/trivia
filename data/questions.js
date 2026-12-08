@@ -1,5 +1,5 @@
 // Question bank. Each question has one correct answer (by index).
-const QUESTIONS = [
+export const QUESTIONS = [
   { category: "Geography", question: "What is the capital of Australia?", answers: ["Sydney", "Melbourne", "Canberra", "Perth"], correct: 2 },
   { category: "Geography", question: "Which is the longest river in the world?", answers: ["Amazon", "Nile", "Yangtze", "Mississippi"], correct: 1 },
   { category: "Geography", question: "How many emirates make up the United Arab Emirates?", answers: ["5", "6", "7", "9"], correct: 2 },
