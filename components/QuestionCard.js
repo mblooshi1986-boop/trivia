@@ -2,7 +2,7 @@ import AnswerButton from "./AnswerButton";
 
 // Shows one question with its answer buttons, and feedback once answered.
 // `selected` is the index the player clicked, or null if not answered yet.
-export default function QuestionCard({ question, number, total, selected, onSelect, onNext, isLast }) {
+export default function QuestionCard({ t, question, number, total, selected, onSelect, onNext, isLast }) {
   const answered = selected !== null;
   const gotItRight = answered && selected === question.correct;
 
@@ -17,9 +17,7 @@ export default function QuestionCard({ question, number, total, selected, onSele
     <section className="question-card">
       <p className="meta">
         <span className="category">{question.category}</span>
-        <span>
-          Question {number} of {total}
-        </span>
+        <span>{t.questionOf(number, total)}</span>
       </p>
       <h2>{question.question}</h2>
 
@@ -31,15 +29,13 @@ export default function QuestionCard({ question, number, total, selected, onSele
 
       {answered && (
         <div className={`feedback ${gotItRight ? "right" : "wrong"}`} role="status">
-          {gotItRight
-            ? "✅ Correct!"
-            : `❌ Wrong! The right answer is "${question.answers[question.correct]}".`}
+          {gotItRight ? t.correct : t.wrong(question.answers[question.correct])}
         </div>
       )}
 
       {answered && (
         <button className="btn primary" onClick={onNext}>
-          {isLast ? "See final score" : "Next question"}
+          {isLast ? t.seeFinal : t.nextQuestion}
         </button>
       )}
     </section>

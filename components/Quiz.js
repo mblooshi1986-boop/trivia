@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { getFilmQuestions } from "@/lib/opentdb";
+import { STRINGS } from "@/lib/i18n";
 import { QUESTIONS as OFFLINE_QUESTIONS } from "@/data/questions";
 import ScoreBoard from "./ScoreBoard";
 import QuestionCard from "./QuestionCard";
@@ -10,7 +11,18 @@ import StatusMessage from "./StatusMessage";
 
 const TOTAL = 5;
 
+// Arabic mode only uses the offline questions, which carry Arabic text.
+function toArabic(q) {
+  return {
+    category: STRINGS.ar.category,
+    question: q.question_ar,
+    answers: q.answers_ar,
+    correct: q.correct,
+  };
+}
+
 export default function Quiz() {
+  const [lang, setLang] = useState("en"); // "en" | "ar"
   const [round, setRound] = useState(0); // bump to load a fresh set of questions
   const [status, setStatus] = useState("loading"); // "loading" | "error" | "ready"
   const [error, setError] = useState("");
@@ -19,6 +31,9 @@ export default function Quiz() {
   const [selected, setSelected] = useState(null); // answer index clicked for the current question
   const [score, setScore] = useState(0);
   const [finished, setFinished] = useState(false);
+
+  const t = STRINGS[lang];
+  const shown = lang === "ar" ? questions.map(toArabic) : questions;
 
   // Load questions from Open Trivia DB whenever a new round starts.
   useEffect(() => {
@@ -64,6 +79,19 @@ export default function Quiz() {
     setStatus("ready");
   }
 
+  // Arabic only has offline questions, so "Play again" stays offline in Arabic.
+  function restart() {
+    if (lang === "ar") playOffline();
+    else loadNewRound();
+  }
+
+  function switchLanguage(next) {
+    if (next === lang) return;
+    setLang(next);
+    if (next === "ar") playOffline();
+    else loadNewRound();
+  }
+
   function handleSelect(i) {
     if (selected !== null) return; // only one try per question
     setSelected(i);
@@ -81,49 +109,64 @@ export default function Quiz() {
 
   let body;
   if (status === "loading") {
-    body = <StatusMessage>🎞️ Loading questions from Open Trivia DB…</StatusMessage>;
+    body = <StatusMessage>{t.loading}</StatusMessage>;
   } else if (status === "error") {
     body = (
       <StatusMessage
         tone="error"
         actions={[
-          { label: "Try again", onClick: loadNewRound },
-          { label: "Play offline questions", onClick: playOffline, secondary: true },
+          { label: t.tryAgain, onClick: loadNewRound },
+          { label: t.playOffline, onClick: playOffline, secondary: true },
         ]}
       >
-        Couldn&apos;t load questions. {error}
+        {t.couldntLoad} {error}
       </StatusMessage>
     );
   } else if (finished) {
-    body = <ResultScreen score={score} total={questions.length} onRestart={loadNewRound} />;
+    body = <ResultScreen t={t} score={score} total={shown.length} onRestart={restart} />;
   } else {
     body = (
       <QuestionCard
-        question={questions[current]}
+        t={t}
+        question={shown[current]}
         number={current + 1}
-        total={questions.length}
+        total={shown.length}
         selected={selected}
         onSelect={handleSelect}
         onNext={handleNext}
-        isLast={current === questions.length - 1}
+        isLast={current === shown.length - 1}
       />
     );
   }
 
   return (
-    <>
+    <div dir={lang === "ar" ? "rtl" : "ltr"} lang={lang}>
+      <div className="lang-switch" role="group" aria-label={t.languageLabel}>
+        {["en", "ar"].map((code) => (
+          <button
+            key={code}
+            className={`lang-btn ${lang === code ? "active" : ""}`}
+            aria-pressed={lang === code}
+            onClick={() => switchLanguage(code)}
+          >
+            {code === "en" ? STRINGS.en.english : STRINGS.ar.arabic}
+          </button>
+        ))}
+      </div>
       <header className="page-header">
-        <h1>🎬 Film Trivia</h1>
-        <ScoreBoard score={score} total={questions.length || TOTAL} />
+        <h1>{t.title}</h1>
+        <ScoreBoard t={t} score={score} total={shown.length || TOTAL} />
       </header>
       {body}
-      <p className="credit">
-        Questions from{" "}
-        <a href="https://opentdb.com" target="_blank" rel="noreferrer">
-          Open Trivia DB
-        </a>{" "}
-        (CC BY-SA 4.0)
-      </p>
-    </>
+      {lang === "en" && (
+        <p className="credit">
+          {t.credit}{" "}
+          <a href="https://opentdb.com" target="_blank" rel="noreferrer">
+            Open Trivia DB
+          </a>{" "}
+          {t.creditLicense}
+        </p>
+      )}
+    </div>
   );
 }

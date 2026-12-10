@@ -1,8 +1,8 @@
 // Always-visible score bar at the top of the page.
-export default function ScoreBoard({ score, total }) {
+export default function ScoreBoard({ t, score, total }) {
   return (
     <div className="scoreboard" aria-live="polite">
-      <span>Score</span>
+      <span>{t.score}</span>
       <strong>
         {score} / {total}
       </strong>
