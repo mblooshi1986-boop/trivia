@@ -1,20 +1,21 @@
-function message(score, total) {
-  if (score === total) return "Perfect score! You're a film buff 🏆";
-  if (score >= total * 0.6) return "Great job! 🎬";
-  if (score > 0) return "Not bad, keep watching! 🍿";
-  return "Better luck next time! 💪";
+function message(t, score, total) {
+  const m = t.resultMessages;
+  if (score === total) return m.perfect;
+  if (score >= total * 0.6) return m.great;
+  if (score > 0) return m.notBad;
+  return m.better;
 }
 
-export default function ResultScreen({ score, total, onRestart }) {
+export default function ResultScreen({ t, score, total, onRestart }) {
   return (
     <section className="result">
-      <h2>Quiz complete!</h2>
+      <h2>{t.quizComplete}</h2>
       <p className="final-score">
         {score} / {total}
       </p>
-      <p className="subtitle">{message(score, total)}</p>
+      <p className="subtitle">{message(t, score, total)}</p>
       <button className="btn primary" onClick={onRestart}>
-        Play again
+        {t.playAgain}
       </button>
     </section>
   );
