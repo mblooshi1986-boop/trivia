@@ -25,7 +25,7 @@ export default function QuestionCard({ question, number, total, selected, onSele
 
       <div className="answers">
         {question.answers.map((answer, i) => (
-          <AnswerButton key={answer} text={answer} status={statusFor(i)} onClick={() => onSelect(i)} />
+          <AnswerButton key={i} text={answer} status={statusFor(i)} onClick={() => onSelect(i)} />
         ))}
       </div>
 

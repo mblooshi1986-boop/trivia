@@ -1,4 +1,5 @@
-// Dummy local questions for the "Entertainment: Film" category.
+// Offline backup questions for the "Entertainment: Film" category,
+// used when Open Trivia DB can't be reached.
 // Each question has 4 answers; `correct` is the index of the right one.
 export const QUESTIONS = [
   {

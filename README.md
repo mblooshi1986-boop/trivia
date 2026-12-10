@@ -3,7 +3,10 @@
 A browser trivia game built with [Next.js](https://nextjs.org) (App Router) and React.
 
 ## Features
-- One page, 5 questions from **Entertainment: Film** (local dummy data)
+- One page, 5 questions from **Entertainment: Film**, loaded live from
+  [Open Trivia DB](https://opentdb.com) (category 11) — a new set every game
+- Loading and error states; if the API can't be reached you can retry or
+  play 5 offline backup questions
 - 4 answer buttons per question
 - After each click: the right answer turns green, a wrong pick turns red,
   and a banner says if you were right or wrong
@@ -30,4 +33,9 @@ For a production build: `npm run build` then `npm start`.
 - `components/QuestionCard.js`: one question, its answers and the right/wrong feedback
 - `components/AnswerButton.js`: a single answer button (idle / correct / wrong / neutral)
 - `components/ResultScreen.js`: final score and Play again
-- `data/questions.js`: the 5 local questions (edit or add your own here)
+- `components/StatusMessage.js`: loading and error messages
+- `lib/opentdb.js`: fetches and decodes questions from Open Trivia DB
+- `data/questions.js`: offline backup questions
+
+Questions are from Open Trivia DB, licensed under
+[CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
