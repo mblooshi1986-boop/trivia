@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { getFilmQuestions } from "@/lib/opentdb";
 import { STRINGS } from "@/lib/i18n";
 import { QUESTIONS as OFFLINE_QUESTIONS } from "@/data/questions";
@@ -8,6 +8,8 @@ import ScoreBoard from "./ScoreBoard";
 import QuestionCard from "./QuestionCard";
 import ResultScreen from "./ResultScreen";
 import StatusMessage from "./StatusMessage";
+import ModeSwitch from "./ModeSwitch";
+import TopicForm from "./TopicForm";
 
 const TOTAL = 5;
 
@@ -31,21 +33,30 @@ export default function Quiz() {
   const [selected, setSelected] = useState(null); // answer index clicked for the current question
   const [score, setScore] = useState(0);
   const [finished, setFinished] = useState(false);
+  // AI mode
+  const [mode, setMode] = useState("live"); // "live" | "ai"
+  const [topic, setTopic] = useState("");
+  const [errorCode, setErrorCode] = useState(null);
+  const [aiModel, setAiModel] = useState("");
+  const modeRef = useRef(mode);
+  modeRef.current = mode;
+  const aiRequest = useRef(0); // lets us ignore an AI answer the player no longer wants
 
   const t = STRINGS[lang];
-  const shown = lang === "ar" ? questions.map(toArabic) : questions;
+  // AI questions are already written in the chosen language.
+  const shown = mode === "live" && lang === "ar" ? questions.map(toArabic) : questions;
 
   // Load questions from Open Trivia DB whenever a new round starts.
   useEffect(() => {
     let ignore = false;
     getFilmQuestions(round)
       .then((qs) => {
-        if (ignore) return;
+        if (ignore || modeRef.current !== "live") return;
         setQuestions(qs);
         setStatus("ready");
       })
       .catch((err) => {
-        if (ignore) return;
+        if (ignore || modeRef.current !== "live") return;
         // fetch() throws a TypeError when the network is down or the site is unreachable.
         setError(
           err instanceof TypeError
@@ -88,8 +99,60 @@ export default function Quiz() {
   function switchLanguage(next) {
     if (next === lang) return;
     setLang(next);
-    if (next === "ar") playOffline();
+    if (mode === "ai") {
+      // The AI writes in the chosen language, so go back to the topic box.
+      showTopicForm();
+    } else if (next === "ar") playOffline();
     else loadNewRound();
+  }
+
+  // ---------- AI mode ----------
+
+  function showTopicForm() {
+    aiRequest.current++; // forget any answer still on its way
+    resetGame();
+    setQuestions([]);
+    setStatus("pick");
+  }
+
+  async function askAi(newTopic) {
+    const requestId = ++aiRequest.current;
+    setTopic(newTopic);
+    resetGame();
+    setQuestions([]);
+    setStatus("loading");
+    try {
+      const res = await fetch("/api/ai-quiz", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ topic: newTopic, language: lang === "ar" ? "Arabic" : "English" }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (requestId !== aiRequest.current) return;
+      if (!res.ok || !Array.isArray(data.questions)) {
+        setErrorCode(data.status || res.status);
+        setStatus("error");
+        return;
+      }
+      setQuestions(data.questions);
+      setAiModel(data.model || "");
+      setStatus("ready");
+    } catch {
+      if (requestId !== aiRequest.current) return;
+      setErrorCode(503); // our own server couldn't be reached
+      setStatus("error");
+    }
+  }
+
+  function switchMode(next) {
+    if (next === mode) return;
+    setMode(next);
+    modeRef.current = next;
+    if (next === "ai") showTopicForm();
+    else {
+      aiRequest.current++;
+      restart(); // back to Tuesday's live questions, exactly as before
+    }
   }
 
   function handleSelect(i) {
@@ -108,7 +171,24 @@ export default function Quiz() {
   }
 
   let body;
-  if (status === "loading") {
+  if (mode === "ai" && status === "pick") {
+    body = <TopicForm key={lang} t={t} initialTopic={topic} onSubmit={askAi} />;
+  } else if (mode === "ai" && status === "loading") {
+    body = <StatusMessage>{t.aiLoading(topic)}</StatusMessage>;
+  } else if (mode === "ai" && status === "error") {
+    body = (
+      <StatusMessage
+        tone="error"
+        actions={[
+          { label: t.tryAgain, onClick: () => askAi(topic) },
+          { label: t.changeTopic, onClick: showTopicForm, secondary: true },
+        ]}
+        note={t.errorCode(errorCode)}
+      >
+        {t.aiCouldntLoad} {t.aiErrors[errorCode] ?? t.aiErrors.default}
+      </StatusMessage>
+    );
+  } else if (status === "loading") {
     body = <StatusMessage>{t.loading}</StatusMessage>;
   } else if (status === "error") {
     body = (
@@ -123,7 +203,14 @@ export default function Quiz() {
       </StatusMessage>
     );
   } else if (finished) {
-    body = <ResultScreen t={t} score={score} total={shown.length} onRestart={restart} />;
+    body = (
+      <ResultScreen
+        t={t}
+        score={score}
+        total={shown.length}
+        onRestart={mode === "ai" ? showTopicForm : restart}
+      />
+    );
   } else {
     body = (
       <QuestionCard
@@ -153,12 +240,16 @@ export default function Quiz() {
           </button>
         ))}
       </div>
+      <ModeSwitch t={t} mode={mode} onChange={switchMode} />
       <header className="page-header">
         <h1>{t.title}</h1>
         <ScoreBoard t={t} score={score} total={shown.length || TOTAL} />
       </header>
       {body}
-      {lang === "en" && (
+      {mode === "ai" && status === "ready" && (
+        <p className="credit">{t.aiCredit(aiModel.split("/").pop().replace(":free", ""))}</p>
+      )}
+      {mode === "live" && lang === "en" && (
         <p className="credit">
           {t.credit}{" "}
           <a href="https://opentdb.com" target="_blank" rel="noreferrer">

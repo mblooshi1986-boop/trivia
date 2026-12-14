@@ -267,3 +267,76 @@ h2 {
   color: #6b7280;
   margin-bottom: 20px;
 }
+
+/* Mode tabs: live questions | AI mode */
+.mode-switch {
+  display: flex;
+  gap: 4px;
+  background: #f3f4f6;
+  border-radius: 12px;
+  padding: 4px;
+  margin-bottom: 16px;
+}
+
+.mode-btn {
+  flex: 1;
+  border: none;
+  background: transparent;
+  border-radius: 9px;
+  padding: 8px 12px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #4b5563;
+  cursor: pointer;
+}
+
+.mode-btn.active {
+  background: #fff;
+  color: #1e1b4b;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.15);
+}
+
+/* AI mode topic box */
+.topic-form {
+  display: grid;
+  gap: 10px;
+  padding: 8px 0 4px;
+}
+
+.topic-form label {
+  font-weight: 600;
+  color: #374151;
+}
+
+.topic-row {
+  display: flex;
+  gap: 8px;
+}
+
+.topic-row input {
+  flex: 1;
+  min-width: 0;
+  padding: 12px 14px;
+  border: 2px solid #e5e7eb;
+  border-radius: 10px;
+  font-size: 1rem;
+  font-family: inherit;
+}
+
+.topic-row input:focus {
+  outline: none;
+  border-color: #f97316;
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Small status code under an error */
+.status-note {
+  display: block;
+  margin-top: 12px;
+  font-size: 0.75rem;
+  color: #9ca3af;
+}

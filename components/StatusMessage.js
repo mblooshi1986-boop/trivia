@@ -1,5 +1,6 @@
-// A centered message for loading and error states, with optional buttons.
-export default function StatusMessage({ children, tone = "info", actions = [] }) {
+// A centered message for loading and error states, with optional buttons
+// and an optional small note (e.g. the error's status code).
+export default function StatusMessage({ children, tone = "info", actions = [], note }) {
   return (
     <section className={`status ${tone}`} role={tone === "error" ? "alert" : "status"}>
       <p>{children}</p>
@@ -16,6 +17,7 @@ export default function StatusMessage({ children, tone = "info", actions = [] })
           ))}
         </div>
       )}
+      {note && <small className="status-note">{note}</small>}
     </section>
   );
 }
