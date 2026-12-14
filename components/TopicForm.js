@@ -29,6 +29,14 @@ export default function TopicForm({ t, initialTopic = "", onSubmit }) {
           {t.quizMe}
         </button>
       </div>
+      {/* One-tap topics: go straight into a game, no typing. */}
+      <div className="topic-chips">
+        {t.quickTopics.map((quick) => (
+          <button key={quick} type="button" className="topic-chip" onClick={() => onSubmit(quick.replace(/^\S+\s+/, ""))}>
+            {quick}
+          </button>
+        ))}
+      </div>
     </form>
   );
 }

@@ -340,3 +340,24 @@ h2 {
   font-size: 0.75rem;
   color: #9ca3af;
 }
+
+/* One-tap topic buttons */
+.topic-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.topic-chip {
+  border: 1px solid #fed7aa;
+  background: #fff7ed;
+  color: #9a3412;
+  border-radius: 999px;
+  padding: 6px 14px;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+.topic-chip:hover {
+  background: #ffedd5;
+}
